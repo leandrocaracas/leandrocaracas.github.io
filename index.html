@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leandro Caracas | Atendimento e Qualificação com IA no WhatsApp</title>
+<meta name="description" content="Atendimento 24h com IA no WhatsApp pela API Oficial da Meta: responde texto, áudio e imagem e entrega os leads classificados para a recepção. Veja a demonstração de 2 min.">
+<meta name="theme-color" content="#062826">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://leandrocaracas.github.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Leandro Caracas">
+<meta property="og:url" content="https://leandrocaracas.github.io/">
+<meta property="og:title" content="Leandro Caracas | Atendimento e Qualificação com IA no WhatsApp">
+<meta property="og:description" content="Resposta 24h em segundos, API Oficial da Meta e leads classificados para a recepção. Veja a demonstração de 2 min.">
+<meta property="og:image" content="https://leandrocaracas.github.io/assets/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leandro Caracas, atendimento e qualificação com IA no WhatsApp">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/avatar.webp" as="image" type="image/webp">
+
+<style>
+@font-face{
+  font-family:"Plus Jakarta Sans";
+  src:url("assets/plus-jakarta-sans.woff2") format("woff2");
+  font-weight:400 700;font-display:swap;
+}
+:root{
+  --text:#F1F7F6;
+  --muted:#A9C0BF;
+  --line:rgba(255,255,255,.10);
+  --glass:rgba(5,24,30,.46);
+  --green:#00A884;
+  --green-ink:#02201A;
+  --mint:#5FD9BE;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{background:#062826;-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;min-height:100svh;
+  display:grid;place-items:center;
+  padding:max(36px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));
+  color:var(--text);
+  font:400 15px/1.5 "Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+svg{display:block;flex:none}
+
+/* Fundo: degradê + 2 orbs + grain. Orbs são gradientes prontos, sem filter:blur (leve no celular) */
+.bg{
+  position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:-1;
+  overflow:hidden;pointer-events:none;
+  background:linear-gradient(160deg,#062826 0%,#0A4D46 48%,#0B253A 100%);
+}
+.orb{position:absolute;border-radius:50%;will-change:transform}
+.orb-a{
+  width:560px;height:560px;top:-200px;left:calc(50% - 470px);
+  background:radial-gradient(closest-side,rgba(46,196,164,.26),rgba(46,196,164,.09) 52%,transparent);
+  transform:translate3d(calc(var(--x,0)*26px),calc(var(--y,0)*26px + var(--s,0)*-.10px),0);
+}
+.orb-b{
+  width:640px;height:640px;bottom:-230px;left:calc(50% - 120px);
+  background:radial-gradient(closest-side,rgba(58,128,190,.28),rgba(58,128,190,.09) 52%,transparent);
+  transform:translate3d(calc(var(--x,0)*-44px),calc(var(--y,0)*-44px + var(--s,0)*-.28px),0);
+}
+.bg::after{
+  content:"";position:absolute;inset:0;opacity:.05;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+main{width:100%;max-width:432px}
+
+/* Entrada em cascata */
+.in{animation:in .6s var(--ease) backwards;animation-delay:calc(var(--i)*60ms)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+
+/* Topo */
+header{text-align:center}
+.avatar{
+  width:108px;height:108px;margin:0 auto 18px;padding:2px;border-radius:50%;
+  background:linear-gradient(150deg,rgba(95,217,190,.85),rgba(255,255,255,.14) 55%,rgba(95,217,190,.35));
+  box-shadow:0 14px 36px -12px rgba(0,0,0,.6);
+}
+.avatar img{display:block;width:100%;height:100%;border-radius:50%;border:3px solid #08302E;object-fit:cover}
+h1{font-size:27px;line-height:1.15;font-weight:700;letter-spacing:-.028em}
+.sub{margin-top:7px;color:var(--muted);text-wrap:balance}
+.pill{
+  display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:6px 13px 6px 11px;
+  border:1px solid var(--line);border-radius:99px;background:rgba(5,24,30,.34);
+  font-size:12.5px;font-weight:500;color:#CFE0DE;
+}
+.dot{position:relative;width:7px;height:7px;border-radius:50%;background:#2FD3A6}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.55}70%,to{transform:scale(2.8);opacity:0}}
+
+/* Superfícies */
+.glass{
+  border:1px solid var(--line);background:var(--glass);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 40px -20px rgba(0,0,0,.55);
+}
+.btn{
+  display:flex;align-items:center;border-radius:16px;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .25s,border-color .25s;
+}
+.btn:active{transform:scale(.985)}
+
+.cta{
+  position:relative;overflow:hidden;isolation:isolate;
+  gap:14px;margin-top:28px;padding:16px 18px;
+  color:var(--green-ink);background:var(--green);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 16px 34px -16px rgba(0,0,0,.65);
+}
+.cta strong{display:block;font-size:16px;line-height:1.3;font-weight:700;letter-spacing:-.018em}
+.cta small{display:block;margin-top:2px;font-size:13px;line-height:1.4;font-weight:500}
+.cta::after{
+  content:"";position:absolute;z-index:-1;top:0;bottom:0;left:0;width:45%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.30),transparent);
+  transform:translateX(-110%);animation:shimmer 5s 1.2s ease-in-out infinite;
+}
+@keyframes shimmer{0%{transform:translateX(-110%)}24%,to{transform:translateX(235%)}}
+
+.card{margin-top:14px;padding:4px 18px;border-radius:18px;list-style:none}
+.card li{display:flex;align-items:center;gap:15px;padding:14px 0}
+.card li+li{border-top:1px solid rgba(255,255,255,.07)}
+.card svg{color:var(--mint)}
+.card strong{display:block;font-size:14.5px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
+.card span{display:block;margin-top:1px;font-size:13px;line-height:1.45;color:var(--muted)}
+
+.ghost{
+  justify-content:center;gap:10px;margin-top:14px;min-height:52px;padding:12px 18px;
+  background:rgba(255,255,255,.035);font-size:14.5px;font-weight:600;letter-spacing:-.01em;
+}
+.ghost svg{color:var(--muted)}
+
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-top:18px;font-size:13px;color:var(--muted)}
+footer a{display:inline-flex;align-items:center;gap:7px;min-height:44px;transition:color .2s}
+
+@media (hover:hover){
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:scale(.985)}
+  .cta:hover{background:#06B38D;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 24px 42px -18px rgba(0,0,0,.75)}
+  .ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)}
+  footer a:hover{color:var(--text)}
+}
+@media (min-width:700px){
+  .glass{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .cta strong{font-size:16.5px}
+}
+@media (max-width:359px){
+  body{padding-left:16px;padding-right:16px}
+  .card,.cta{padding-left:15px;padding-right:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .orb{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div></div>
+
+<main>
+  <header>
+    <div class="avatar in" style="--i:0"><img src="assets/avatar.webp" width="400" height="400" alt="Foto de Leandro Caracas" fetchpriority="high"></div>
+    <h1 class="in" style="--i:1">Leandro Caracas</h1>
+    <p class="sub in" style="--i:2">Atendimento e Qualificação com IA no WhatsApp</p>
+    <p class="pill in" style="--i:3"><i class="dot" aria-hidden="true"></i>API Oficial da Meta • Fortaleza - CE</p>
+  </header>
+
+  <a class="btn cta in" style="--i:4" href="https://wa.me/5585920021323?text=Oi%20Leandro!%20Vi%20seu%20perfil%20no%20Instagram%20e%20quero%20ver%20a%20demonstra%C3%A7%C3%A3o%20de%202%20min%20do%20atendimento%20com%20IA%20no%20WhatsApp.">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    <span><strong>Ver demonstração de 2 min no&nbsp;WhatsApp</strong><small>Te envio o vídeo na prática agora</small></span>
+  </a>
+
+  <ul class="card glass in" style="--i:5">
+    <li>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+      <div><strong>Resposta 24h em segundos</strong><span>Entende texto, áudio e imagem</span></div>
+    </li>
+    <li>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 2.8v5.4c0 4.6-3.1 8.2-7.5 9.8-4.4-1.6-7.5-5.2-7.5-9.800V5.800z"/><path d="M8.8 12l2.3 2.3 4.2-4.5"/></svg>
+      <div><strong>API Oficial da Meta</strong><span>Mais segurança para o seu número</span></div>
+    </li>
+    <li>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.500h17M3.5 14.500h17M9.5 9.500v10"/></svg>
+      <div><strong>Planilha organizada</strong><span>Leads classificados para a recepção</span></div>
+    </li>
+  </ul>
+
+  <a class="btn ghost glass in" style="--i:6" href="https://wa.me/5585920021323?text=Oi%20Leandro!%20Quero%20agendar%20uma%20conversa%20r%C3%A1pida%20de%2010%20minutos%20para%20ver%20como%20o%20atendimento%20com%20IA%20funcionaria%20na%20minha%20cl%C3%ADnica.">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+    Agendar conversa rápida de 10 min
+  </a>
+
+  <footer class="in" style="--i:7">
+    <a href="https://instagram.com/oleandrocaracas" rel="me noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".7" fill="currentColor"/></svg>
+      @oleandrocaracas
+    </a>
+    <a href="https://leandrocaracas.github.io/politica-privacidade-qualificador/">Política de Privacidade</a>
+  </footer>
+</main>
+
+<script>
+/* Parallax: só roda enquanto há movimento, depois para (zero custo parado) */
+(() => {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const bg = document.querySelector('.bg').style, to = { x: 0, y: 0, s: 0 }, at = { x: 0, y: 0, s: 0 };
+  let raf = 0;
+  const tick = () => {
+    let moving = false;
+    for (const k in to) {
+      at[k] += (to[k] - at[k]) * .07;
+      if (Math.abs(to[k] - at[k]) > .002) moving = true; else at[k] = to[k];
+      bg.setProperty('--' + k, at[k].toFixed(3));
+    }
+    raf = moving ? requestAnimationFrame(tick) : 0;
+  };
+  const go = () => { raf = raf || requestAnimationFrame(tick); };
+  if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => {
+    to.x = e.clientX / innerWidth * 2 - 1; to.y = e.clientY / innerHeight * 2 - 1; go();
+  }, { passive: true });
+  addEventListener('scroll', () => { to.s = scrollY; go(); }, { passive: true });
+})();
+</script>
+</body>
+</html>
